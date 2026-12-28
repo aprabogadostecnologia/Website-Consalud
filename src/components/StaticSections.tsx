@@ -256,7 +256,7 @@ export const getServiceColors = (type: "darkBlue" | "orange" | "cream" | "gradie
 const VALUES = [
   { icon: Heart, title: "Responsabilidad", text: "Bienestar integral y acompañamiento permanente en tus procesos, sin excepciones.", card: "bg-[#05123e] text-white", iconClass: "text-[#ff8d2b]", line: "bg-[#ff8d2b]" },
   { icon: Eye, title: "Integridad", text: "Transparencia absoluta, confidencialidad estricta y lealtad con tu empresa.", card: "bg-[#ff8d2b] text-[#05123e]", iconClass: "text-[#05123e]", line: "bg-[#05123e]" },
-  { icon: Award, title: "Experiencia", text: "27 años de trayectoria, respaldo académico y un equipo interdisciplinar idóneo.", card: "bg-[#f5f3e6] text-[#05123e] border border-slate-200", iconClass: "text-[#05123e]", line: "bg-[#05123e]" },
+  { icon: Award, title: "Experiencia", text: "Respaldo de un grupo con más de 30 años de trayectoria, soporte académico y un equipo interdisciplinar idóneo.", card: "bg-[#f5f3e6] text-[#05123e] border border-slate-200", iconClass: "text-[#05123e]", line: "bg-[#05123e]" },
   { icon: Zap, title: "Adaptabilidad", text: "Soluciones a la medida que responden a cambios de normativas y exigencias del mercado.", card: "bg-gradient-to-br from-[#05123e] from-55% to-[#ff8d2b] text-white", iconClass: "text-white", line: "bg-white" },
 ];
 
@@ -537,8 +537,8 @@ export default function StaticSections({ playRetroChime }: StaticSectionsProps) 
           {/* Centered highlights / metrics row beneath the cards */}
           <div className="mt-16 w-full max-w-4xl xl:max-w-5xl 2xl:max-w-6xl mx-auto border border-slate-100 rounded-3xl bg-slate-50/50 py-10 px-8 flex flex-col sm:flex-row items-center justify-around gap-8 text-center transition-all duration-500 hover:scale-[1.02] hover:shadow-xl hover:border-transparent hover:bg-gradient-to-r hover:from-[#05123e] hover:to-[#103960] group cursor-default">
             <div className="flex flex-col items-center space-y-2">
-              <span className="text-5xl md:text-6xl xl:text-7xl font-black text-naranja-titulo group-hover:text-white font-mono leading-none tracking-tight transition-colors duration-500">27+</span>
-              <span className="text-xs xl:text-sm font-mono font-bold uppercase tracking-widest text-slate-600 group-hover:text-white transition-colors duration-500">años de experiencia</span>
+              <span className="text-5xl md:text-6xl xl:text-7xl font-black text-naranja-titulo group-hover:text-white font-mono leading-none tracking-tight transition-colors duration-500">30+</span>
+              <span className="text-xs xl:text-sm font-mono font-bold uppercase tracking-widest text-slate-600 group-hover:text-white transition-colors duration-500">años de experiencia del grupo</span>
             </div>
             <div className="h-10 w-px bg-slate-200 group-hover:bg-white/20 hidden sm:block transition-colors duration-500" />
             <div className="flex flex-col items-center space-y-2">
