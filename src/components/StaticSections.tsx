@@ -120,7 +120,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     colorType: "orange",
     badge: "EDUCACIÓN CERTIFICADA",
     benefits: [
-      "Certificación formal válida ante inspectores del Ministerio",
+      "Certificado de asistencia para cada participante",
       "Metodología andragógica práctica altamente interactiva",
       "Estructuración de Brigadas entrenadas para emergencias reales",
       "Firme sensibilización en salud física, mental y ergonomía"

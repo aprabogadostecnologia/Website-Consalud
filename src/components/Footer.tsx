@@ -127,7 +127,7 @@ export default function Footer({ whatsappUrl, variant = "consalud" }: FooterProp
                 className="inline-flex items-center justify-center gap-2 w-full min-h-11 py-2.5 px-4 bg-emerald-700 hover:bg-emerald-600 active:scale-95 text-white text-xs font-mono tracking-wider font-extrabold uppercase rounded-lg shadow-lg shadow-emerald-950/30 transition-all duration-300 border border-emerald-500/40"
               >
                 <MessageCircle className="w-4 h-4" />
-                Atención WhatsApp 24/7
+                Escríbenos por WhatsApp
               </a>
             </div>
           </div>
