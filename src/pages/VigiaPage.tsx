@@ -7,6 +7,7 @@ import Footer from "../components/Footer";
 import WavesBackground from "../components/WavesBackground";
 import Modal, { closeModal } from "../components/Modal";
 import { useFavicon } from "../hooks/useFavicon";
+import { PAGE_META } from "../data/pageMeta";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { whatsappUrl } from "../data/contact";
 // @ts-ignore
@@ -82,10 +83,7 @@ const GALLERY = [
 export default function VigiaPage() {
   const [expanded, setExpanded] = useState<(typeof GALLERY)[number] | null>(null);
 
-  usePageMeta(
-    "Vigía SST: detección de riesgos laborales con IA | Consalud",
-    "Vigía analiza tus cámaras con inteligencia artificial, detecta EPP, uso de celular y situaciones de riesgo, y avisa al supervisor SST en tiempo real."
-  );
+  usePageMeta(PAGE_META["/vigia"]);
   useFavicon(vigiaFavicon);
 
   return (

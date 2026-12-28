@@ -7,7 +7,7 @@ import { usePageMeta } from "../hooks/usePageMeta";
 import consaludWhiteLogo from "../assets/images/conSaludWhite.webp";
 
 export default function NotFoundPage() {
-  usePageMeta("Página no encontrada | Consalud", "La página que buscas no existe o cambió de dirección.");
+  usePageMeta({ title: "Página no encontrada | Consalud", description: "La página que buscas no existe o cambió de dirección." });
 
   return (
     <div className="min-h-screen flex flex-col bg-[#05123e] text-white font-sans">

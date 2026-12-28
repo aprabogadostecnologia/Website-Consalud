@@ -45,7 +45,7 @@ src/
 
 ## Publicación
 
-Cada push a `main` publica en GitHub Pages (`.github/workflows/deploy.yml`). `public/404.html` y el script de `index.html` hacen que las rutas funcionen al abrirlas directamente.
+Cada push a `main` publica en GitHub Pages (`.github/workflows/deploy.yml`). El build genera un HTML por cada ruta de `src/data/pageMeta.ts`, además de `sitemap.xml` y `robots.txt`: **si agregas una página, agrégala ahí**. `public/404.html` atiende el resto de direcciones.
 
 ## Colores
 

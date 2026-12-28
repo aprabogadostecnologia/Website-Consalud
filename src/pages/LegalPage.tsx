@@ -2,6 +2,7 @@ import { useNavigate, Link } from "react-router-dom";
 import { ArrowLeft, ShieldCheck, FileText, AlertTriangle } from "lucide-react";
 import Footer from "../components/Footer";
 import { WHATSAPP_URL } from "../data/contact";
+import { PAGE_META } from "../data/pageMeta";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { PRIVACY_SECTIONS, TERMS_SECTIONS, LEGAL_IS_DRAFT, E } from "../data/legal";
 // @ts-ignore
@@ -10,7 +11,6 @@ import consaludWhiteLogo from "../assets/images/conSaludWhite.webp";
 const DOCS = {
   privacidad: {
     title: "Política de privacidad y tratamiento de datos personales",
-    description: "Cómo Consalud recoge, usa y protege tus datos personales, y cómo ejercer tus derechos según la Ley 1581 de 2012.",
     eyebrow: "Ley 1581 de 2012",
     icon: <ShieldCheck className="w-6 h-6" />,
     sections: PRIVACY_SECTIONS,
@@ -18,7 +18,6 @@ const DOCS = {
   },
   terminos: {
     title: "Términos y condiciones de uso",
-    description: "Condiciones de uso del sitio web de Consalud.",
     eyebrow: "Sitio web Consalud",
     icon: <FileText className="w-6 h-6" />,
     sections: TERMS_SECTIONS,
@@ -30,7 +29,7 @@ export default function LegalPage({ doc }: { doc: keyof typeof DOCS }) {
   const navigate = useNavigate();
   const d = DOCS[doc];
 
-  usePageMeta(`${d.title} | Consalud`, d.description);
+  usePageMeta(PAGE_META[`/${doc}`]);
 
   // idx es la posición en el historial del sitio: en 0 no hay página anterior a la cual volver
   const goBack = () => (window.history.state?.idx > 0 ? navigate(-1) : navigate("/"));

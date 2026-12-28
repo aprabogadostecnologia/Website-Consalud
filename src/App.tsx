@@ -30,6 +30,7 @@ import Footer from "./components/Footer";
 import BateriaEmblem from "./components/BateriaEmblem";
 import BateriaWaves from "./components/BateriaWaves";
 import { WHATSAPP_URL } from "./data/contact";
+import { PAGE_META } from "./data/pageMeta";
 import { usePageMeta } from "./hooks/usePageMeta";
 import { useRouteScroll } from "./hooks/useRouteScroll";
 import { scrollToSection } from "./lib/scrollToSection";
@@ -86,10 +87,7 @@ export default function App() {
 function HomePage() {
   const navigate = useNavigate();
   const reduceMotion = useReducedMotion();
-  usePageMeta(
-    "Consalud | Seguridad y Salud en el Trabajo en Colombia",
-    "Asesoría en Seguridad y Salud en el Trabajo para empresas en Colombia: SG-SST, riesgo psicosocial, capacitaciones, auditorías y asesoría legal. Desde 1998 en Bogotá."
-  );
+  usePageMeta(PAGE_META["/"]);
 
   // Carrusel del hero: avanza solo hasta que el visitante elige un slide o lo pausa
   const [heroMode, setHeroMode] = useState<HeroMode>("consalud");

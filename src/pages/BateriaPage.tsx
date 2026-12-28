@@ -10,6 +10,7 @@ import BateriaWaves from "../components/BateriaWaves";
 import BateriaEmblem from "../components/BateriaEmblem";
 import BateriaChecker from "../components/BateriaChecker";
 import BateriaPhoneDemo from "../components/BateriaPhoneDemo";
+import { PAGE_META } from "../data/pageMeta";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { DEMO_RANKING, RISK_LEVELS, WHATSAPP_BATERIA_URL } from "../data/bateria";
 // @ts-ignore
@@ -73,10 +74,7 @@ function WhatsAppCta({ children, className = "" }: { children: string; className
 }
 
 export default function BateriaPage() {
-  usePageMeta(
-    "Batería de Riesgo Psicosocial digital | Consalud",
-    "Aplica la Batería de Riesgo Psicosocial desde el celular con un código QR y recibe un informe firmado por un psicólogo especialista. Resolución 2764 de 2022."
-  );
+  usePageMeta(PAGE_META["/bateria"]);
 
   return (
     <div className="min-h-screen bg-[#f6f8fb] text-slate-800 font-sans">
