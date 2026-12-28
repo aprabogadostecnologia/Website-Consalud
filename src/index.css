@@ -1,5 +1,37 @@
 @import "tailwindcss";
 
+/* Tonos solo para TEXTO sobre fondos claros: los de marca (#ff8d2b, #00ef89) no alcanzan el contraste mínimo.
+   En fondos, bordes, íconos grandes y texto sobre azul se siguen usando los de marca. */
+@theme {
+  --color-naranja-texto: #a84e08;
+  --color-naranja-titulo: #d9640a;
+  --color-vigia-texto: #007a48;
+}
+
+@layer base {
+  :focus-visible {
+    outline: 3px solid #0546f2;
+    outline-offset: 2px;
+  }
+  header :focus-visible,
+  footer :focus-visible,
+  .foco-claro :focus-visible {
+    outline-color: #ff8d2b;
+  }
+}
+
+/* Avance del carrusel del hero: al terminar la animación se pasa al siguiente slide */
+@keyframes heroAvanceX {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes heroAvanceY {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+.animate-hero-avance-x { animation: heroAvanceX 7.5s linear both; }
+.animate-hero-avance-y { animation: heroAvanceY 7.5s linear both; }
+
 @keyframes sceneFadeIn {
   from {
     opacity: 0;
@@ -54,10 +86,14 @@
   animation-iteration-count: infinite;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .animate-rombos-fall {
-    animation: none;
-  }
+/* Respuestas que flotan alrededor del emblema en el hero de Batería */
+@keyframes respuestaFlota {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+
+.animate-respuesta {
+  animation: respuestaFlota 7s ease-in-out infinite;
 }
 
 /* Twinkling dot texture — two interleaved grids per color, out of phase, so dots
@@ -120,6 +156,17 @@ body {
   overflow-y: auto;
   background-color: #010208;
   font-family: system-ui, -apple-system, sans-serif;
-  user-select: none;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .animate-rombos-fall,
+  .animate-wave-back,
+  .animate-wave-mid,
+  .animate-wave-front,
+  .animate-respuesta,
+  .animate-ping,
+  .animate-pulse,
+  [class*="animate-[spin"] {
+    animation: none;
+  }
+}

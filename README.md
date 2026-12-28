@@ -1,49 +1,59 @@
-Stack técnico
-Next.js (App Router) con TypeScript
-React 19 + "use client" en todo lo que usa Three.js
-Three.js 0.184 + @react-three/fiber + @react-three/drei
-TailwindCSS v4 con @tailwindcss/postcss (NO el plugin de Vite)
-pnpm como package manager
-Estructura de carpetas relevante
+# Consalud · sitio web
 
-src/
-├── app/             → rutas Next.js (layout, page, serviciosCon/)
-├── components/
-│   ├── canvas/      → escena WebGL (PortalScene, PortalTunnel, CameraRig, DataStream)
-│   └── layout/      → Navbar, footer
-├── views/           → HeroPage (página principal con las 4 secciones)
-├── hooks/           → useScrollProgress, useWindowSize
-├── styles/          → globals.css (TailwindCSS v4)
-├── types/           → SceneProps, NavItem, SectionProps
-└── utils/           → clamp, lerp, mapRange
-Importante: la carpeta se llama views/ y NO pages/ porque Next.js App Router toma cualquier archivo en pages/ como ruta del Pages Router, lo que crearía conflicto.
+Sitio de [somosconsalud.com](https://somosconsalud.com): servicios de Seguridad y Salud en el Trabajo, Plataforma Vigía SST y Batería de Riesgo Psicosocial.
 
-Experiencia WebGL (el corazón del sitio)
-La página es un portal journey scroll-driven: la cámara viaja por un túnel de anillos (PortalTunnel) mientras el usuario hace scroll. Las 4 secciones (Hero, Nosotros, Servicios, Submarcas) aparecen como overlays con fade-in/out según el progreso del scroll (0→1).
+## Stack
 
-El scroll container tiene height: 500vh con un div sticky adentro
-useScrollProgress mide window.scrollY / (scrollHeight - innerHeight)
-CameraRig mueve la cámara en Z con lerp suave
-Crítico: globals.css NO puede tener height: 100% en body — eso convertiría al body en el scroll container y window.scrollY siempre sería 0
-Colores de marca (usar siempre estos)
-Uso	Hex
-Fondo principal / navbar scroll	#05123e
-Naranja (CTAs, acentos, anillos)	#ff8d2b
-Azul digital (degradé, íconos)	#0546f2
-Fondo 3D canvas	#020c28
-Comandos
+- React 19 + TypeScript, con Vite 6
+- Tailwind CSS v4 (plugin `@tailwindcss/vite`)
+- `motion` para animaciones y `react-router-dom` 7 para las rutas
+- EmailJS para el formulario de contacto
+- pnpm como gestor de paquetes
 
-# Instalar dependencias
+## Comandos
+
+```bash
 pnpm install
+pnpm dev      # http://localhost:3000
+pnpm lint     # revisión de tipos
+pnpm build    # genera dist/
+```
 
-# Desarrollo (requiere nvm + Node v24 en WSL)
-export NVM_DIR="$HOME/.nvm" && . "$NVM_DIR/nvm.sh"
-pnpm dev
+## Variables de entorno
 
-# Build
-pnpm build
-Decisiones técnicas importantes
-next.config.ts tiene transpilePackages: ["three", "@react-three/fiber", "@react-three/drei"] — obligatorio para que Three.js funcione en Next.js
-postcss.config.mjs usa "@tailwindcss/postcss": {} (no tailwindcss: {})
-El navbar usa window.scrollTo() programático en vez de anchors href="#id" porque las secciones son overlays, no elementos en el DOM con IDs reales
-PortalScene tiene pointerEvents: "none" en el canvas para que el scroll y clicks pasen al DOM
+El formulario necesita estas variables. En local van en `.env` (no se sube a git); en producción, en **Settings → Secrets and variables → Actions → Repository secrets**. Si falta alguna, la publicación falla.
+
+```
+VITE_EMAILJS_SERVICE_ID=
+VITE_EMAILJS_TEMPLATE_ID=
+VITE_EMAILJS_PUBLIC_KEY=
+```
+
+Todo lo que empieza por `VITE_` queda visible en el código publicado: no pongas ahí claves privadas.
+
+## Estructura
+
+```
+src/
+├── App.tsx        → rutas, barra superior y hero del inicio
+├── pages/         → /vigia, /bateria, /privacidad, /terminos y página no encontrada
+├── components/    → secciones del inicio, Modal, Footer y piezas de cada producto
+├── hooks/         → título y descripción por ruta, scroll entre rutas, favicon
+├── lib/           → formulario de contacto y scroll a secciones
+└── data/          → textos legales, datos de la Batería y enlace de WhatsApp
+```
+
+## Publicación
+
+Cada push a `main` publica en GitHub Pages (`.github/workflows/deploy.yml`). `public/404.html` y el script de `index.html` hacen que las rutas funcionen al abrirlas directamente.
+
+## Colores
+
+| Uso | Hex |
+|---|---|
+| Azul principal | `#05123e` |
+| Naranja de marca | `#ff8d2b` |
+| Azul digital | `#0546f2` |
+| Verde Vigía | `#00ef89` |
+
+Sobre fondos claros, el texto usa `naranja-texto`, `naranja-titulo` y `vigia-texto` (definidos en `src/index.css`), porque los tonos de marca no alcanzan el contraste mínimo.

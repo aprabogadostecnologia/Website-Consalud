@@ -35,8 +35,20 @@ jobs:
       - name: Install dependencies
         run: pnpm install
 
+      # Sin estas credenciales el formulario de contacto no puede enviar correos.
       - name: Build
-        run: pnpm build
+        env:
+          VITE_EMAILJS_SERVICE_ID: ${{ secrets.VITE_EMAILJS_SERVICE_ID }}
+          VITE_EMAILJS_TEMPLATE_ID: ${{ secrets.VITE_EMAILJS_TEMPLATE_ID }}
+          VITE_EMAILJS_PUBLIC_KEY: ${{ secrets.VITE_EMAILJS_PUBLIC_KEY }}
+        run: |
+          for name in VITE_EMAILJS_SERVICE_ID VITE_EMAILJS_TEMPLATE_ID VITE_EMAILJS_PUBLIC_KEY; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Falta el secret $name en Settings > Secrets and variables > Actions"
+              exit 1
+            fi
+          done
+          pnpm build
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
