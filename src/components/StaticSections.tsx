@@ -115,10 +115,10 @@ export const SERVICES_DATA: ServiceItem[] = [
   {
     id: 5,
     title: "Capacitaciones",
-    shortDesc: "Programas de alto impacto pedagógico y certificación de brigadas, comités y cultura de autocuidado.",
-    longDesc: "Modelos pedagógicos dinámicos ajustados a la realidad operativa de tu empresa. Formamos de manera certificada y oficial a tus Brigadas de Emergencia, COPASST, Comité de Convivencia y personal expuesto a riesgos críticos de trabajo. Fomentamos el autocuidado sólido y preventivo con metodologías de andragogía práctica que aumentan la retención de conocimientos.",
+    shortDesc: "Programas de alto impacto pedagógico y formación de brigadas, comités y cultura de autocuidado.",
+    longDesc: "Modelos pedagógicos dinámicos ajustados a la realidad operativa de tu empresa. Formamos a tus Brigadas de Emergencia, COPASST, Comité de Convivencia y personal expuesto a riesgos críticos de trabajo. Fomentamos el autocuidado sólido y preventivo con metodologías de andragogía práctica que aumentan la retención de conocimientos.",
     colorType: "orange",
-    badge: "EDUCACIÓN CERTIFICADA",
+    badge: "FORMACIÓN PRÁCTICA",
     benefits: [
       "Certificado de asistencia para cada participante",
       "Metodología andragógica práctica altamente interactiva",
